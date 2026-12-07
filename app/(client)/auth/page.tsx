@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import SignIn from "./components/SignIn";
@@ -15,14 +16,14 @@ export default function Page() {
     (searchParams.get("auth") as AuthPage | null) ?? "signup";
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans animate-fade-in">
+    <div className="mt-16 min-h-[calc(100svh-4rem)] relative bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans animate-fade-in">
       <div className="absolute top-6 left-6 ">
-        <button
-          //   onClick={() => setActivePage("home")}
+        <Link
+          href="/"
           className="flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-brand-primary transition"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Landing Page
-        </button>
+        </Link>
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md bg-white p-8 rounded-3xl shadow-xs">

@@ -2,7 +2,7 @@ import LeftPanel from "../commons/leftpanel";
 // import DashboardNavBar from "./DashboardNavBar";
 import Link from "next/link";
 import LogoIcon from "@/app/svgIconComponent/Logo";
-import DashboardNavbar from "../commons/DashboardNavbar";
+// import DashboardNavbar from "../commons/DashboardNavbar";
 import { Header } from "./commons/Header";
 import { Sidebar } from "./commons/Sidebar";
 import { MobileNavigation } from "./commons/MobileNavigation";

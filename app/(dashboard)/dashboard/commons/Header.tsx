@@ -6,6 +6,7 @@ import { Bell, ChevronDown, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { LiaHomeSolid } from "react-icons/lia";
 
 export const Header = () => {
   const { session, SignOut } = useAuth();
@@ -92,15 +93,15 @@ export const Header = () => {
     <header className="w-full shrink-0 h-16 bg-white border-b border-gray-100 flex items-center justify-between px-4 md:px-6 z-40 transition-all">
       <div className="flex items-center gap-4">
         {/* Logo in header for small screens, also acts as portal trigger */}
-        <div
-          className="cursor-pointer"
-          onClick={() => navigate.push("/dashboard/portal")}
-        >
+        <Link href="/dashboard/portal">
           <MimotarLogo size="sm" />
-        </div>
+        </Link>
       </div>
 
       <div className="flex items-center gap-4.5">
+        <Link href="/">
+          <LiaHomeSolid className="text-4xl p-2 text-gray-500 hover:text-brand-primary hover:bg-gray-50 rounded-xl transition cursor-pointer" />
+        </Link>
         {/* Notification Bell with Badge */}
         <div className="relative" ref={notifRef}>
           <button

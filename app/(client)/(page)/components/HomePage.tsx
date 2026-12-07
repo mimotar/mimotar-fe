@@ -15,6 +15,7 @@ import {
 import { useAuth } from "../hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useCases } from "../data/USECASES";
+import Link from "next/link";
 
 export const Homepage: React.FC = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -31,7 +32,7 @@ export const Homepage: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-50/50 min-h-screen pt-16 font-sans text-gray-800 ">
+    <div className="bg-gray-50/50 min-h-screen pt-16 font-sans text-gray-800  ">
       {/* Hero Section */}
       <section className="relative overflow-x-clip px-4 py-16 md:py-24 max-w-7xl mx-auto animate-fade-in">
         <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -109,13 +110,15 @@ export const Homepage: React.FC = () => {
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                onClick={() => {
-                  const element = document.getElementById("how-it-works-sec");
-                  element?.scrollIntoView({ behavior: "smooth" });
-                }}
+                // onClick={() => {
+                //   const element = document.getElementById("how-it-works");
+                //   element?.scrollIntoView({ behavior: "smooth" });
+                // }}
                 className="w-full sm:w-auto text-sm font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 rounded-xl px-8 py-3.5 flex items-center justify-center gap-2 cursor-pointer text-center md:inline-flex"
               >
-                How it Works
+                <Link href="/how-it-works" className="flex items-center gap-2">
+                  How it Works
+                </Link>
               </motion.button>
             </motion.div>
           </motion.div>

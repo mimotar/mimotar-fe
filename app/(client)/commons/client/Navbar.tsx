@@ -48,18 +48,9 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-md border-b border-gray-100 z-50 transition-all">
       <div className="max-w-7xl  mx-auto px-4 h-full flex items-center justify-between">
-        <div
-          className="cursor-pointer"
-          onClick={() => {
-            if (session && userVerified) {
-              navigate.push("dashboard/portal");
-            } else {
-              navigate.push("/");
-            }
-          }}
-        >
+        <Link href="/">
           <MimotarLogo size="md" />
-        </div>
+        </Link>
 
         {/* Desktop navbar */}
         <div className="hidden md:flex items-center gap-8">

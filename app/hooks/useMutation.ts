@@ -1,7 +1,5 @@
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 import axiosService from "@/lib/services/axiosService";
-import { toast } from "react-hot-toast";
-import { AxiosError } from "axios";
 
 export const useMutateAction = <TData, TVariables>(
   method: "post" | "put",
