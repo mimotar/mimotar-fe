@@ -1,13 +1,9 @@
 "use client";
 
-import Footer from "../component/Footer";
-import PhoneIcon from "../../assets/icons/phone.svg";
-import MapIcon from "../../assets/icons/map.svg";
-import EmailIcon from "../../assets/icons/mail.svg";
-import ContactUsForm from "./components/ContactUsForm";
 import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
 import { motion } from "motion/react";
+import { supports } from "./data/supports";
 
 function page() {
   const [sentSuccess, setSentSuccess] = useState(false);
@@ -75,7 +71,7 @@ function page() {
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder="e.g. Samuel Adebayo"
-                      className="w-full bg-gray-50/50 hover:bg-gray-50 focus:bg-white text-xs px-4 py-2.5 rounded-xl border border-gray-100 focus:outline-none focus:border-brand-primary transition"
+                      className="w-full bg-gray-50/50 hover:bg-gray-50 focus:bg-white text-xs px-4  rounded-xl border py-3 border-gray-300 focus:outline-none focus:border-brand-primary transition"
                     />
                   </div>
                   <div>
@@ -88,7 +84,7 @@ function page() {
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
                       placeholder="samuel@company.com"
-                      className="w-full bg-gray-50/50 hover:bg-gray-50 focus:bg-white text-xs px-4 py-2.5 rounded-xl border border-gray-100 focus:outline-none focus:border-brand-primary transition"
+                      className="w-full bg-gray-50/50 hover:bg-gray-50 focus:bg-white text-xs px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-brand-primary transition"
                     />
                   </div>
                 </div>
@@ -101,7 +97,7 @@ function page() {
                     <button
                       type="button"
                       onClick={() => setContactRole("client")}
-                      className={`py-2 text-xs font-bold rounded-xl border transition flex items-center justify-center gap-1.5 cursor-pointer ${contactRole === "client" ? "border-[#c026d3] bg-magenta-50 text-brand-primary font-bold" : "border-gray-200 text-gray-500 bg-white hover:bg-gray-50"}`}
+                      className={`py-3 text-xs font-bold rounded-xl border transition flex items-center justify-center gap-1.5 cursor-pointer ${contactRole === "client" ? "border-[#c026d3] bg-magenta-50 text-brand-primary font-bold" : "border-gray-300 text-gray-500 bg-white hover:bg-gray-50"}`}
                     >
                       💼 Payer (Client)
                     </button>
@@ -125,7 +121,7 @@ function page() {
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
                     placeholder="Explain the specific payment code, project step, or agreement ID you need help with..."
-                    className="w-full bg-gray-50/50 hover:bg-gray-50 focus:bg-white text-xs px-4 py-3 rounded-xl border border-gray-100 focus:outline-none focus:border-brand-primary transition"
+                    className="w-full bg-gray-50/50 hover:bg-gray-50 focus:bg-white text-xs px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-brand-primary transition"
                   />
                 </div>
 
@@ -196,30 +192,7 @@ function page() {
 
           {/* Badges and Address side */}
           <div className="lg:col-span-2 space-y-6">
-            {[
-              {
-                title: "Email Support",
-                detail: "support@mimotar.com",
-                desc: "Send us an email anytime. Our helpful team answers every message.",
-                icon: Mail,
-                color: "text-brand-primary bg-magenta-50 border-magenta-100/30",
-              },
-              {
-                title: "WhatsApp Chat Support",
-                detail: "+234 81 3367 2833",
-                desc: "Get fast answers and manual help directly on WhatsApp.",
-                icon: Phone,
-                color: "text-amber-500 bg-amber-50 border-amber-100/30",
-              },
-              {
-                title: "Our Lagos Office",
-                detail:
-                  "No 42, Mazi Ukadike ibeh street, Marshy hill estate, Ajah.",
-                desc: "Our physical office space in Lagos, built for Nigerian creators.",
-                icon: MapPin,
-                color: "text-brand-primary bg-magenta-50 border-magenta-100/30",
-              },
-            ].map((item, i) => {
+            {supports.map((item, i) => {
               const Icon = item.icon;
               return (
                 <div

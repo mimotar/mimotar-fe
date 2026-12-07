@@ -17,8 +17,8 @@ export default function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const searchParams = useSearchParams();
 
-  const location =
-    (searchParams.get("auth") as "login" | "signup" | null) ?? "signup";
+  // const location =
+  //   (searchParams.get("auth") as "login" | "signup" | null) ?? "signup";
 
   const navigate = useRouter();
 
@@ -60,7 +60,7 @@ export default function SignIn() {
         navigate.push(
           `auth?auth=otp&mail=${encodeURIComponent(dataPayload.email)}`,
         );
-        toast.success("Registration successful, please check your email");
+        toast.success("Account Created successfully, please check your email");
         // closeModal();
       },
       onError: (error) => {
@@ -69,6 +69,7 @@ export default function SignIn() {
       },
     });
   };
+
   return (
     <div>
       <h2 className="text-center text-xl font-extrabold text-[#111827]">
@@ -325,7 +326,7 @@ export default function SignIn() {
           {isPending ? (
             <Loader2 className="w-4 h-4 animate-spin text-white" />
           ) : (
-            "Create Secure Account App"
+            "Create Secure Account"
           )}
         </button>
       </form>

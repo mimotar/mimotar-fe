@@ -49,7 +49,7 @@ export default function UserOtp() {
       onSuccess: (data) => {
         console.log(data);
         toast.success("OTP verified successfully!. Login to continue.");
-        redirect.push("/");
+        redirect.push("auth?auth=login");
       },
       onError: (error) => {
         const errorMessage = AxiosErrorHandler(error);
@@ -97,22 +97,13 @@ export default function UserOtp() {
   };
   return (
     <>
-      <h2 className="text-center text-xl font-bold text-gray-900">
+      <h2 className="text-center text-xl font-bold text-gray-900 mt-6">
         Enter authorization code
       </h2>
       <p className="mt-1 pb-1 text-center text-xs text-gray-400">
         Verification OTP dispatched to{" "}
         <span className="font-semibold text-gray-700">{mail}</span>
       </p>
-
-      <div className="mt-4 text-center bg-brand-primary/5 border border-brand-primary/10 rounded-2xl p-3.5 flex flex-col gap-1">
-        <span className="text-[11px] text-gray-500 font-medium">
-          Visual Sandbox Token
-        </span>
-        <span className="text-sm font-black tracking-widest text-brand-primary font-mono">
-          1 2 3 4 5 6
-        </span>
-      </div>
 
       <form onSubmit={handleSubmit(handleOtpSubmit)} className="mt-5 space-y-4">
         <div>
@@ -129,7 +120,7 @@ export default function UserOtp() {
             maxLength={6}
             {...register("otp")}
             placeholder="0 0 0 0 0 0"
-            className="w-full text-center px-4 py-3.5 tracking-widest text-base font-bold text-gray-800 rounded-xl border border-gray-100 placeholder-gray-300 focus:outline-none focus:border-brand-primary bg-gray-50"
+            className="w-full text-center px-4 py-3.5 tracking-widest text-base font-bold text-gray-800 rounded-xl border border-gray-300 placeholder-gray-300 focus:outline-none focus:border-brand-primary bg-gray-50"
           />
         </div>
 
@@ -153,7 +144,7 @@ export default function UserOtp() {
             required
             {...register("email")}
             placeholder="johndoe@gmail.com"
-            className="w-full text-center px-4 py-3.5 tracking-widest text-base font-bold text-gray-800 rounded-xl border border-gray-100 placeholder-gray-300 focus:outline-none focus:border-brand-primary bg-gray-50"
+            className="w-full text-center px-4 py-3.5 tracking-widest text-base font-bold text-gray-800 rounded-xl border border-gray-300 placeholder-gray-300 focus:outline-none focus:border-brand-primary bg-gray-50"
           />
         </div>
 

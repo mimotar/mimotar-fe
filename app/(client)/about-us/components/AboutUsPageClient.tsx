@@ -1,10 +1,6 @@
 "use client";
 
 import { ArrowRight, Clock, ShieldCheck, Sparkles, Users } from "lucide-react";
-// import Footer from "../../component/Footer";
-// import IntroHeroSection from "./IntroHeroSection";
-// import MissionSection from "./MissionSection";
-// import ValuesSection from "./ValuesSection";
 
 import { motion } from "motion/react";
 import { useAuth } from "../../(page)/hooks/useAuth";
@@ -16,21 +12,13 @@ export default function AboutUsPageClient() {
   const navigate = useRouter();
   const handleStartCTA = () => {
     if (session && IsAuthenticated) {
-      navigate.push("dashboard");
+      navigate.push("dashboard/portal");
     } else {
       navigate.push("auth?auth=signup");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   return (
-    // <section className="min-h-full bg-[#fafbfc]">
-    //   <div className="mx-auto w-[90%] max-w-[1120px] pb-10">
-    //     <IntroHeroSection />
-    //   </div>
-    //   <MissionSection />
-    //   <ValuesSection />
-    //   <Footer />
-    // </section>
     <div className="pt-24 px-4 pb-16">
       <div className="space-y-12 md:space-y-16">
         {/* Hero Section */}
@@ -159,10 +147,10 @@ export default function AboutUsPageClient() {
                 <span className="text-body-sm font-bold text-white block">
                   The Mimotar Support Team
                 </span>
-                <span className="text-caption text-gray-400">
+                {/* <span className="text-caption text-gray-400">
                   No 42, Mazi Ukadike ibeh street, Marshy hill estate, Ajah,
                   Lagos, Nigeria.
-                </span>
+                </span> */}
               </div>
             </div>
           </div>
@@ -195,7 +183,7 @@ export default function AboutUsPageClient() {
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 15 }}
             onClick={handleStartCTA}
-            className="px-8 py-3.5 bg-brand-primary hover:bg-brand-primary/95 text-white text-xs font-bold rounded-2.5xl shadow-md inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-8 py-3.5 rounded-2xl bg-brand-primary hover:bg-brand-primary/95 text-white text-xs font-bold rounded-2.5xl shadow-md inline-flex items-center gap-1.5 cursor-pointer"
           >
             Join Mimotar Today <ArrowRight className="w-4 h-4" />
           </motion.button>
