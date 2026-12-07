@@ -15,9 +15,9 @@ export default function PasswordIsReset() {
       </p>
 
       <Button
-        onClick={() => navigate.push("/")}
+        onClick={() => navigate.push("/auth?auth=login")}
         type="button"
-        className=" sm:w-[360px] w-[90%] mt-4 text-base"
+        className=" sm:w-[360px] w-[90%] mt-4 text-base bg-brand-primary hover:bg-brand-primary/90 cursor-pointer text-white font-semibold py-3 rounded-lg "
       >
         Continue
       </Button>

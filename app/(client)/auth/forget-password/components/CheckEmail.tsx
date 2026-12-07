@@ -29,7 +29,7 @@ export default function CheckMail() {
 
       <Button
         onClick={handleOpenEmail}
-        className="min-[375px]:w-[360px] w-full mt-6 text-base"
+        className="min-[375px]:w-[360px] bg-brand-primary rounded-xl text-white cursor-pointer w-full mt-6 text-base"
       >
         {/* Open email app */}
         Next
@@ -40,7 +40,7 @@ export default function CheckMail() {
       </small>
 
       <Link
-        href={"/"}
+        href={"/auth?auth=login"}
         className="inline-flex sm:text-base text-sm gap-2 font-bold items-center border-none text-[#A21CAF] justify-center bg-none mt-6 "
       >
         <IoMdArrowBack /> Back to login

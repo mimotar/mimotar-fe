@@ -1,54 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import Footer from "../component/Footer";
-// import stepOneImage from "../../assets/png/step1.png";
-// import stepTwoImage from "../../assets/png/step2.png";
-// import stepThreeImage from "../../assets/png/step 3.png";
-// import stepFourImage from "../../assets/png/step 4.png";
-
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Clock, Gavel, Info, ShieldCheck } from "lucide-react";
 import { useAuth } from "../(page)/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { clientSteps, freelancerSteps } from "./data/client_freelance_step";
-
-// const steps = [
-//   {
-//     step: "Step 1",
-//     title: "Initiate a Transaction",
-//     description:
-//       "Both the buyer and seller agree to the terms of their deal, and the buyer initiates the transaction by depositing funds into the escrow platform.",
-//     image: stepOneImage,
-//     imageAlt: "A buyer tapping a card machine with a mobile phone",
-//   },
-//   {
-//     step: "Step 2",
-//     title: "Seller Delivers Goods or Services",
-//     description:
-//       "The buyer's funds remain in the escrow account, ensuring that the seller will not receive payment until the goods or services are received and approved.",
-//     image: stepTwoImage,
-//     imageAlt: "A seller handing over a shopping bag to a buyer",
-//   },
-//   {
-//     step: "Step 3",
-//     title: "Buyer Confirms Receipt",
-//     description:
-//       "Once the seller delivers the goods or completes the service, the buyer take the time to inspect the goods or assess the services, and if satisfied, click 'Confirm Receipt' to release the funds to the seller. If there's an issue, MIMOTAR is here to help resolve disputes quickly and fairly.",
-//     image: stepThreeImage,
-//     imageAlt:
-//       "A buyer confirming receipt on a mobile phone beside a delivered package",
-//   },
-//   {
-//     step: "Step 4",
-//     title: "Release of Funds",
-//     description:
-//       "Once the buyer confirms they have received the goods or services and are satisfied with the transaction, the escrow platform releases the funds to the seller.",
-//     image: stepFourImage,
-//     imageAlt: "Hands holding a jar filled with cash",
-//   },
-// ];
 
 export default function Page() {
   const [hwTab, setHwTab] = useState<"client" | "freelancer">("client");

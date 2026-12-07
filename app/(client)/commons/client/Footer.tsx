@@ -100,7 +100,7 @@ export default function Footer() {
             Headquarters
           </h5>
           <p className="text-xs text-gray-400 leading-relaxed text-left">
-            No 42, Mazi Ukadike ibeh street, Marshy hill estate, Ajah,
+            42, Mazi Ukadike Ibeh Street, Marshy Hill Estate, Ajah,
             <br />
             Lagos, Nigeria.
           </p>
