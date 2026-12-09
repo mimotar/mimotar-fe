@@ -1,22 +1,4 @@
-// export type ITransactionCount = {
-//   ongoing: number;
-//   cancelled: number;
-//   completed: number;
-// };
-
 import { TransactionStatus } from "../../projects/types/ITransaction";
-
-// export type DashboardSummaryResponse = {
-//   message: string;
-//   success: boolean;
-//   data: {
-//     escrowBalance: number;
-//     totalTransactions: number;
-//     openDisputes: number;
-//     transactionCount: ITransactionCount;
-//     amountPerPeriod: Record<string, number>;
-//   };
-// };
 
 export interface DashboardSummaryResponse {
   message: string;
@@ -88,6 +70,13 @@ export interface RecentActivity {
   time: string;
 }
 
+export interface ActiveMilestone {
+  id: number;
+  name: string;
+  amount: number;
+  status: string;
+}
+
 export interface ActiveContract {
   id: number;
   title: string;
@@ -103,10 +92,5 @@ export interface ActiveContract {
   fundedStatus: "UNFUNDED" | "FUNDED";
   feePayer: "CLIENT" | "FREELANCER" | "BOTH";
   role: "CLIENT" | "FREELANCER";
-  activeMilestone: {
-    id: number;
-    name: string;
-    amount: number;
-    status: string;
-  } | null;
+  activeMilestone: ActiveMilestone | null;
 }

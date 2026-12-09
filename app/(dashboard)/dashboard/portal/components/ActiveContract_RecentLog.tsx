@@ -4,6 +4,7 @@ import { formatDistanceToNow } from "date-fns";
 import { QuestionIcon } from "@phosphor-icons/react";
 import { formatNumberToCurrency } from "@/app/utils/formatNumberToCurrency";
 import { useRouter } from "next/navigation";
+import { format } from "date-fns";
 
 interface ActiveContract_RecentLogProps {
   recentLogs: RecentActivity[];
@@ -44,7 +45,7 @@ export default function ActiveContract_RecentLog({
               worked on without funded reserves protecting your delivery.
             </p>
             <button
-              onClick={() => navigate.push("projects")}
+              onClick={() => navigate.push("dashboard/start-project")}
               className="mt-6 bg-brand-primary hover:bg-brand-primary/95 text-white rounded-xl px-5 py-2.5 text-xs font-bold transition flex items-center gap-2 cursor-pointer active:scale-95 shadow-sm font-sans"
             >
               <Plus className="w-4 h-4" /> Start Project
@@ -52,7 +53,7 @@ export default function ActiveContract_RecentLog({
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            {/* {activeContracts.map((p) => {
+            {activeContracts.map((p) => {
               const isClient = p.role === "CLIENT";
               const isFreelancer = p.role === "FREELANCER";
 
@@ -62,10 +63,10 @@ export default function ActiveContract_RecentLog({
               if (p.fundedStatus === "UNFUNDED") {
                 statusBadge = "bg-gray-100 text-gray-500";
                 statusLabel = "Awaiting Funding";
-              } else if (p.fundedStatus === "FUNDED" && !p.isDelivered) {
+              } else if (p.fundedStatus === "FUNDED" && p.status == "ONGOING") {
                 statusBadge = "bg-purple-100 text-brand-primary font-bold";
                 statusLabel = "In Progress";
-              } else if (p.isDelivered && !p.isReleased) {
+              } else if (p.status === "COMPLETED") {
                 statusBadge = "bg-amber-100 text-[#854d0e] font-bold";
                 statusLabel = "Delivered";
               } else if (p.status === "DISPUTE") {
@@ -87,7 +88,7 @@ export default function ActiveContract_RecentLog({
                         {statusLabel}
                       </span>
                       <span
-                        className={`text-[9px] px-2 py-0.5 font-bold uppercase rounded-md tracking-wider ${p.creatorRole === "client" ? "bg-indigo-50 text-indigo-700 border border-indigo-100/50" : "bg-magenta-55/15 text-[#c026d3] border border-magenta-200/20"}`}
+                        className={`text-[9px] px-2 py-0.5 font-bold uppercase rounded-md tracking-wider ${p.role === "CLIENT" ? "bg-indigo-50 text-indigo-700 border border-indigo-100/50" : "bg-magenta-55/15 text-[#c026d3] border border-magenta-200/20"}`}
                       >
                         You: {isClient ? "Client" : "Freelancer"}
                       </span>
@@ -119,13 +120,12 @@ export default function ActiveContract_RecentLog({
                           : "Freelancer Paid"}
                     </span>
                     <span className="text-caption font-bold text-gray-700 bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-100 font-mono">
-                      {p.deadline}
+                      {format(new Date(p.deadline), "dd MMM yyyy, hh:mm a")}
                     </span>
                   </div>
                 </div>
               );
-            })} */}
-            Coming ...
+            })}
           </div>
         )}
       </div>
