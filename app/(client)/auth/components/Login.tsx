@@ -38,7 +38,7 @@ export default function Login() {
         redirect: false,
         email: data.email,
         password: data.password,
-        callbackUrl: "/",
+        callbackUrl: "/dashboard/portal",
       });
       console.log(result);
       if (result?.ok && result.status == 200) {

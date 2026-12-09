@@ -406,7 +406,7 @@ export const SettingContainer = () => {
       reference: getKycStatus.data?.data?.kycDocumentNumber,
     });
 
-    setKycIsVerify(getKycStatus.data?.data.isVerified ?? false);
+    setKycIsVerify(getKycStatus.data?.data?.isVerified ?? false);
   }, [getKycStatus.data, form.reset]);
 
   return (
