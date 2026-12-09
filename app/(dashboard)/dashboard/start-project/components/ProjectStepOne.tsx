@@ -349,7 +349,7 @@ export default function ProjectStepOne() {
               htmlFor="create-project-title"
               className="text-label text-gray-400 mb-1 block"
             >
-              Expires in
+              Expires in (day(s))
             </label>
             <input
               id="create-project-title"
@@ -401,7 +401,7 @@ export default function ProjectStepOne() {
               htmlFor="create-project-title"
               className="text-label text-gray-400 mb-1 block"
             >
-              Inspection duration
+              Inspection duration(day(s))
             </label>
             <input
               id="create-project-title"
